@@ -179,6 +179,32 @@
             color: var(--color-text-secondary);
         }
 
+        /* Time Filter */
+        .time-filter {
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            color: var(--color-text-main);
+            padding: 8px 12px;
+            border-radius: 50px;
+            outline: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 14px;
+            transition: all var(--duration-fast);
+        }
+
+        .time-filter:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(0, 230, 118, 0.1);
+        }
+
+        @media(max-width: 768px) {
+            .time-filter {
+                display: none;
+                /* hide on small screens to save space, or style differently */
+            }
+        }
+
         /* Header Controls */
         .header__controls {
             display: flex;
@@ -812,18 +838,40 @@
                     // Сохраняем токен для следующей порции данных
                     this.nextPage = data.nextPage;
 
+                    // Функция для форматирования текста и обрезки до конца предложения
+                    const formatNewsText = (text) => {
+                        if (!text) return "";
+                        let cleaned = text
+                            .replace(/\[?ONLY AVAILABLE IN PAID PLANS\]?/gi, "")
+                            .replace(/ДОСТУПНО ТОЛЬКО В ПЛАТНЫХ ПЛАНАХ/gi, "")
+                            .trim();
+                        const lastPunctuation = Math.max(
+                            cleaned.lastIndexOf('.'),
+                            cleaned.lastIndexOf('!'),
+                            cleaned.lastIndexOf('?')
+                        );
+                        if (lastPunctuation !== -1 && lastPunctuation !== cleaned.length - 1) {
+                            return cleaned.substring(0, lastPunctuation + 1);
+                        }
+                        return cleaned;
+                    };
+
+                    let filteredResults = data.results || [];
+
                     // --- ВОТ ЗДЕСЬ ОСНОВНЫЕ ИЗМЕНЕНИЯ ---
                     return {
-                        results: data.results.map(item => {
-                            // Проверяем, не заблокирован ли текст статьи (платный план)
-                            const isBlocked = item.content && item.content.includes("ONLY AVAILABLE IN PAID PLANS");
+                        results: filteredResults.map(item => {
+                            let contentToUse = item.content || item.description || "";
+                            contentToUse = formatNewsText(contentToUse);
+
+                            let descriptionToUse = item.description || item.content || "";
+                            descriptionToUse = formatNewsText(descriptionToUse);
 
                             return {
                                 ...item,
-                                // Если контент заблокирован, ставим null, чтобы UI показал только описание
-                                content: isBlocked ? null : item.content,
-                                // Если описания нет совсем, берем кусочек контента (если он не заблокирован)
-                                description: item.description || (isBlocked ? "Краткое описание недоступно" : item.content?.slice(0, 150)),
+                                content: contentToUse,
+                                description: descriptionToUse || "Краткое описание недоступно",
+                                pubDate: "Время на источнике",
                                 image_url: item.image_url || 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800',
                                 source_id: item.source_id || 'Источник'
                             };
@@ -847,8 +895,8 @@
                 this.navList = document.getElementById('categoryList');
                 this.modal = document.getElementById('articleModal');
                 this.modalContent = document.getElementById('modalContent');
-                this.categories = ['general', 'technology', 'business', 'science', 'design', 'sports'];
-                this.catNames = { 'general': 'Главное', 'technology': 'Технологии', 'business': 'Бизнес', 'science': 'Наука', 'design': 'Дизайн', 'sports': 'Спорт' };
+                this.categories = ['general', 'technology', 'business', 'science', 'design', 'sports', 'entertainment', 'health', 'politics', 'world'];
+                this.catNames = { 'general': 'Главное', 'technology': 'Технологии', 'business': 'Бизнес', 'science': 'Наука', 'design': 'Дизайн', 'sports': 'Спорт', 'entertainment': 'Развлечения', 'health': 'Здоровье', 'politics': 'Политика', 'world': 'Мир' };
             }
 
             init() {
@@ -924,7 +972,7 @@
                 const html = articles.map(item => {
                     const isBookmarked = store.getState().bookmarks.some(b => b.article_id === item.article_id);
                     return `
-                    <article class="card" onclick="ui.openArticle('${encodeURIComponent(JSON.stringify(item))}')">
+                    <article class="card" onclick="ui.openArticle('${encodeURIComponent(JSON.stringify(item)).replace(/'/g, "%27")}')">
                         <div class="card__img-wrapper">
                             <img src="${item.image_url || 'https://via.placeholder.com/400'}" class="card__img" loading="lazy" alt="">
                         </div>
@@ -935,7 +983,7 @@
                             <div class="card__footer">
                                 <span>${item.pubDate || 'Недавно'}</span>
                                 <button class="bookmark-btn ${isBookmarked ? 'active' : ''}" 
-                                    onclick="event.stopPropagation(); app.toggleBookmark('${encodeURIComponent(JSON.stringify(item))}')">
+                                    onclick="event.stopPropagation(); app.toggleBookmark(this, '${encodeURIComponent(JSON.stringify(item)).replace(/'/g, "%27")}')">
                                     ${isBookmarked ? '★' : '☆'}
                                 </button>
                             </div>
@@ -954,7 +1002,7 @@
                 <div class="modal__body">
                     <h2 class="modal__title">${article.title}</h2>
                     <div class="modal__meta">
-                        <span>Источник: <b>${article.source_id}</b></span> • <span>${article.pubDate}</span>
+                        <span>Источник: <b>${article.source_id}</b></span> • <span>Перейдите по кнопке чтобы увидеть время публикации</span>
                     </div>
                     <div class="article-text">
                         <p>${article.description}</p>
@@ -1107,7 +1155,7 @@
                 }
             }
 
-            toggleBookmark(jsonItem) {
+            toggleBookmark(btn, jsonItem) {
                 const item = typeof jsonItem === 'string' ? JSON.parse(decodeURIComponent(jsonItem)) : jsonItem;
                 const currentBookmarks = store.getState().bookmarks;
                 const exists = currentBookmarks.find(b => b.article_id === item.article_id);
@@ -1115,33 +1163,24 @@
                 let newBookmarks;
                 if (exists) {
                     newBookmarks = currentBookmarks.filter(b => b.article_id !== item.article_id);
+                    // Обновляем визуально кнопку вызвашую событие если она передана
+                    if (btn && btn.classList) {
+                        btn.classList.remove('active');
+                        btn.textContent = '☆';
+                    }
                 } else {
                     newBookmarks = [...currentBookmarks, item];
+                    if (btn && btn.classList) {
+                        btn.classList.add('active');
+                        btn.textContent = '★';
+                    }
                 }
                 store.setState({ bookmarks: newBookmarks });
 
-                // Перерисовка текущего вида, чтобы обновить иконки
-                const btns = document.querySelectorAll('.bookmark-btn');
-                // Простая перерисовка иконок без перезагрузки всей сетки для производительности
-                // В реальном проекте лучше использовать реактивность на уровне компонентов
-                this.updateBookmarkIcons(newBookmarks);
-            }
-
-            updateBookmarkIcons(bookmarks) {
-                // Принудительно обновляем UI иконок (визуальный патч)
-                const state = store.getState();
-                if (state.currentCategory === 'bookmarks') {
-                    ui.renderNews(bookmarks, false); // Если мы в закладках, перерисовать сетку
-                } else {
-                    // Иначе просто обновить стейт кнопок (нужна более сложная логика привязки ID к DOM, опустим для краткости)
-                    // Для демо просто перезагрузим сетку если действие произошло
-                    const loader = document.getElementById('infiniteLoader'); // не трогаем
+                // Если находимся на вкладке закладок, перерендерим сетку
+                if (store.getState().currentCategory === 'bookmarks') {
+                    ui.renderNews(newBookmarks, false);
                 }
-                // Для однофайлового решения проще всего перезапросить рендер текущих, 
-                // но чтобы не сбрасывать скролл, оставим как есть - изменение цвета произойдет при следующем рендере или через CSS класс toggle в хендлере.
-                // В данной реализации toggleBookmark меняет класс через event.target в UI? Нет, перепишем:
-                const allCards = document.querySelectorAll('.card');
-                // Это место можно улучшить, добавив data-id к карточкам.
             }
         }
 
