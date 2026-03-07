@@ -179,29 +179,15 @@
             color: var(--color-text-secondary);
         }
 
-        /* Time Filter */
-        .time-filter {
-            background: var(--color-bg-secondary);
-            border: 1px solid var(--color-border);
-            color: var(--color-text-main);
-            padding: 8px 12px;
-            border-radius: 50px;
-            outline: none;
-            cursor: pointer;
-            font-family: inherit;
-            font-size: 14px;
-            transition: all var(--duration-fast);
-        }
+        /* Header widgets override */
+        @media(max-width: 992px) {
+            .header__widgets {
+                font-size: 11px;
+                gap: 8px;
+            }
 
-        .time-filter:focus {
-            border-color: var(--color-primary);
-            box-shadow: 0 0 0 3px rgba(0, 230, 118, 0.1);
-        }
-
-        @media(max-width: 768px) {
-            .time-filter {
-                display: none;
-                /* hide on small screens to save space, or style differently */
+            .widget-item {
+                padding: 4px 8px;
             }
         }
 
@@ -229,6 +215,45 @@
 
         [data-theme="light"] .btn-icon:hover {
             background: rgba(0, 0, 0, 0.05);
+        }
+
+        /* Profile System */
+        .profile-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--color-text-main);
+            transition: all var(--duration-fast);
+        }
+
+        .profile-btn:hover {
+            border-color: var(--color-primary);
+        }
+
+        .profile-avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--color-primary);
+            color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 12px;
+            overflow: hidden;
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
         /* Reading Progress */
@@ -629,8 +654,146 @@
             border-bottom: 1px solid var(--color-border);
         }
 
+        /* Auth/Profile Modal specific */
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            padding: 20px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .auth-input {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-sm);
+            color: var(--color-text-main);
+            font-family: inherit;
+        }
+
+        .auth-input:focus {
+            border-color: var(--color-primary);
+        }
+
+        .auth-btn {
+            background: var(--color-primary);
+            color: #000;
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        .auth-switch {
+            text-align: center;
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .auth-switch span {
+            color: var(--color-primary);
+            font-weight: 600;
+        }
+
+        .profile-view {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .profile-view__avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--color-primary);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: #000;
+            overflow: hidden;
+            border: 4px solid var(--color-surface);
+        }
+
+        .profile-view__name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .profile-view__email {
+            color: var(--color-text-secondary);
+            margin-bottom: 30px;
+        }
+
+        .btn-danger {
+            background: var(--color-danger);
+            color: #fff;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+
         /* =========================================
-           7. UTILITIES & ANIMATIONS
+           7. SUPPORT WIDGETS
+           ========================================= */
+        .support-fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 900;
+        }
+
+        .fab-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: transform var(--duration-fast);
+            text-decoration: none;
+        }
+
+        .fab-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .fab-whatsapp {
+            background: #25D366;
+        }
+
+        .fab-telegram {
+            background: #0088cc;
+        }
+
+        @media(max-width: 768px) {
+            .support-fab {
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .fab-btn {
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+            }
+        }
+
+        /* =========================================
+           8. UTILITIES & ANIMATIONS
            ========================================= */
         @keyframes fadeIn {
             from {
@@ -712,12 +875,27 @@
                 <span>Ripe</span>News.
             </a>
 
+            <div class="header__widgets" id="headerWidgets">
+                <div class="widget-item is-loading" id="weatherWidget">
+                    <span class="widget-icon">☁️</span>
+                    <span id="weatherText">Загрузка...</span>
+                </div>
+                <div class="widget-item" id="currencyWidget">
+                    <span class="widget-icon">💵</span>
+                    <span id="currencyText">USD: -- RUB</span>
+                </div>
+            </div>
+
             <div class="search-bar">
                 <i class="search-icon">🔍</i>
                 <input type="text" id="searchInput" placeholder="Поиск новостей...">
             </div>
 
             <div class="header__controls">
+                <button class="profile-btn" id="profileBtn">
+                    <div class="profile-avatar" id="headerAvatar">👤</div>
+                    <span id="headerUsername">Войти</span>
+                </button>
                 <button class="btn-icon" id="themeToggle" title="Переключить тему">
                     <span id="themeIcon">☀️</span>
                 </button>
@@ -754,6 +932,34 @@
             <div class="modal__content" id="modalContent">
             </div>
         </div>
+    </div>
+
+    <!-- Auth / Profile Modal -->
+    <div class="modal-overlay" id="authModal">
+        <div class="modal" style="max-width: 500px;">
+            <button class="modal__close" id="closeAuthModal">✕</button>
+            <div class="modal__content" id="authContent">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Support Floating Action Buttons -->
+    <div class="support-fab">
+        <a href="https://wa.me/77056499123" target="_blank" class="fab-btn fab-whatsapp" title="Написать в WhatsApp">
+            <!-- Simple WhatsApp Icon SVG -->
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.878-.788-1.46-1.761-1.633-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
+            </svg>
+        </a>
+        <a href="https://t.me/+77056499123" target="_blank" class="fab-btn fab-telegram" title="Написать в Telegram">
+            <!-- Simple Telegram Icon SVG -->
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <path
+                    d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295-.002 0-.003 0-.005 0l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.64-.203-.658-.64.135-.954l11.566-4.458c.538-.196 1.006.128.833.94z" />
+            </svg>
+        </a>
     </div>
 
     <script>
@@ -895,8 +1101,8 @@
                 this.navList = document.getElementById('categoryList');
                 this.modal = document.getElementById('articleModal');
                 this.modalContent = document.getElementById('modalContent');
-                this.categories = ['general', 'technology', 'business', 'science', 'design', 'sports', 'entertainment', 'health', 'politics', 'world'];
-                this.catNames = { 'general': 'Главное', 'technology': 'Технологии', 'business': 'Бизнес', 'science': 'Наука', 'design': 'Дизайн', 'sports': 'Спорт', 'entertainment': 'Развлечения', 'health': 'Здоровье', 'politics': 'Политика', 'world': 'Мир' };
+                this.categories = ['general', 'articles', 'weather', 'currency', 'technology', 'business', 'science', 'sports', 'entertainment', 'health', 'politics', 'world'];
+                this.catNames = { 'general': 'Главное', 'articles': 'Статьи', 'weather': 'Погода', 'currency': 'Валюта', 'technology': 'Технологии', 'business': 'Бизнес', 'science': 'Наука', 'sports': 'Спорт', 'entertainment': 'Развлечения', 'health': 'Здоровье', 'politics': 'Политика', 'world': 'Мир' };
             }
 
             init() {
@@ -945,7 +1151,7 @@
             }
 
             removeSkeletons() {
-                document.querySelectorAll('.is-loading').forEach(el => el.remove());
+                document.querySelectorAll('.card.is-loading').forEach(el => el.remove());
             }
 
             renderHero(article) {
@@ -994,6 +1200,115 @@
                 this.grid.insertAdjacentHTML('beforeend', html);
             }
 
+            renderSpecialCategory(cat) {
+                this.hero.style.display = 'none';
+                this.grid.innerHTML = '';
+                let html = '';
+
+                if (cat === 'weather') {
+                    const wt = document.getElementById('weatherText').textContent;
+                    let weatherBlocks = `
+                                <div style="flex: 1; min-width: 200px; padding: 30px; background: var(--color-primary); color: #000; border-radius: 12px; text-align: center;">
+                                    <h3 style="margin-bottom: 10px;">Алматы</h3>
+                                    <div style="font-size: 40px; font-weight: bold;">${wt !== 'Загрузка...' ? wt : '☀️ +5°C'}</div>
+                                </div>`;
+                    const cities = [
+                        { n: 'Астана', t: '❄️ -5°C' }, { n: 'Москва', t: '☁️ +1°C' },
+                        { n: 'Лондон', t: '🌧️ +8°C' }, { n: 'Нью-Йорк', t: '☀️ +12°C' },
+                        { n: 'Токио', t: '🌤️ +15°C' }, { n: 'Париж', t: '⛅️ +10°C' },
+                        { n: 'Дубай', t: '☀️ +30°C' }, { n: 'Сеул', t: '❄️ -2°C' },
+                        { n: 'Сидней', t: '☀️ +25°C' }, { n: 'Берлин', t: '🌧️ +6°C' }
+                    ];
+                    cities.forEach(c => {
+                        weatherBlocks += `
+                                <div style="flex: 1; min-width: 200px; padding: 30px; border: 1px solid var(--color-border); border-radius: 12px; text-align: center;">
+                                    <h3 style="margin-bottom: 10px;">${c.n}</h3>
+                                    <div style="font-size: 40px; font-weight: bold;">${c.t}</div>
+                                </div>`;
+                    });
+
+                    html = `
+                        <div style="grid-column: 1/-1; padding: 40px; background: var(--color-surface); border-radius: var(--radius-md);">
+                            <h2>Погода везде</h2>
+                            <p style="color: var(--color-text-secondary); margin-top: 10px;">Подробная сводка по странам и городам</p>
+                            <div style="margin-top: 30px; display: flex; gap: 20px; flex-wrap: wrap;">
+                                ${weatherBlocks}
+                            </div>
+                        </div>
+                    `;
+                } else if (cat === 'currency') {
+                    const ct = document.getElementById('currencyText').textContent;
+                    let currencyRows = '';
+                    if (window.currencyRates && window.currencyRates.KZT) {
+                        const KZT_USD = window.currencyRates.KZT; // 1 USD = X KZT
+                        const popular = ['USD', 'EUR', 'RUB', 'GBP', 'CNY', 'JPY', 'INR', 'TRY', 'AED', 'KGS'];
+                        popular.forEach(c => {
+                            if (window.currencyRates[c]) {
+                                // 1 C = (1/rate) USD = (KZT/rate) KZT
+                                let valInKzt = c === 'KZT' ? 1 : KZT_USD / window.currencyRates[c];
+                                currencyRows += `
+                                    <div style="padding: 20px; border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; font-size: 20px;">
+                                        <span>🌍 1 ${c}</span>
+                                        <span style="font-weight: bold;">${valInKzt.toFixed(2)} ₸</span>
+                                    </div>
+                                `;
+                            }
+                        });
+                    } else {
+                        currencyRows = `
+                            <div style="padding: 20px; border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; font-size: 20px;">
+                                <span>🇺🇸 1 USD</span>
+                                <span style="font-weight: bold;">450.50 ₸</span>
+                            </div>
+                            <div style="padding: 20px; border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; font-size: 20px;">
+                                <span>🇪🇺 1 EUR</span>
+                                <span style="font-weight: bold;">490.20 ₸</span>
+                            </div>
+                            <div style="padding: 20px; border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; font-size: 20px;">
+                                <span>�� 1 RUB</span>
+                                <span style="font-weight: bold;">5.05 ₸</span>
+                            </div>
+                        `;
+                    }
+
+                    html = `
+                        <div style="grid-column: 1/-1; padding: 40px; background: var(--color-surface); border-radius: var(--radius-md);">
+                            <h2>Курсы валют к Тенге (₸)</h2>
+                            <p style="color: var(--color-text-secondary); margin-top: 10px;">Популярные мировые валюты по отношению к KZT</p>
+                            <div style="margin-top: 30px;">
+                                ${currencyRows}
+                                <div style="background: var(--color-bg-secondary); padding: 30px; border-radius: 12px; margin-top: 30px;">
+                                    <h3>💱 Конвертер Валют</h3>
+                                    <div style="display: flex; gap: 15px; margin-top: 20px; align-items: center; flex-wrap: wrap;">
+                                        <input type="number" id="convAmount" value="100" style="padding: 12px; border-radius: 8px; border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text-primary); flex: 1; min-width: 100px;">
+                                        <select id="convFrom" style="padding: 12px; border-radius: 8px; border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text-primary); flex: 1; min-width: 100px;">
+                                            <option value="USD">USD</option>
+                                            <option value="EUR">EUR</option>
+                                            <option value="KZT" selected>KZT</option>
+                                            <option value="RUB">RUB</option>
+                                            <option value="GBP">GBP</option>
+                                            <option value="CNY">CNY</option>
+                                        </select>
+                                        <span>➡️</span>
+                                        <select id="convTo" style="padding: 12px; border-radius: 8px; border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text-primary); flex: 1; min-width: 100px;">
+                                            <option value="USD" selected>USD</option>
+                                            <option value="EUR">EUR</option>
+                                            <option value="KZT">KZT</option>
+                                            <option value="RUB">RUB</option>
+                                            <option value="GBP">GBP</option>
+                                            <option value="CNY">CNY</option>
+                                        </select>
+                                        <button onclick="App.convertCurrency()" class="btn-retry" style="flex: 1; min-width: 150px;">Конвертировать</button>
+                                    </div>
+                                    <div id="convResult" style="margin-top: 20px; font-size: 24px; font-weight: bold; color: var(--color-primary);"></div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+                this.grid.insertAdjacentHTML('beforeend', html);
+            }
+
             openArticle(data) {
                 const article = typeof data === 'string' ? JSON.parse(decodeURIComponent(data)) : data;
 
@@ -1001,10 +1316,14 @@
                 <img src="${article.image_url}" class="modal__hero">
                 <div class="modal__body">
                     <h2 class="modal__title">${article.title}</h2>
-                    <div class="modal__meta">
+                    <div class="modal__meta" style="margin-bottom: 10px; padding-bottom: 10px;">
                         <span>Источник: <b>${article.source_id}</b></span> • <span>Перейдите по кнопке чтобы увидеть время публикации</span>
                     </div>
-                    <div class="article-text">
+                    <!-- Дополнительная секция "Статья" -->
+                    <div style="background: var(--color-bg-secondary); padding: 10px 15px; border-radius: 8px; font-size: 13px; color: var(--color-primary); margin-bottom: 20px; display: inline-block;">
+                        📖 Режим чтения статьи
+                    </div>
+                    <div class="article-text" style="font-size: 18px; line-height: 1.8;">
                         <p>${article.description}</p>
                         
                         ${article.content ? `<p>${article.content}</p>` : ''}
@@ -1027,6 +1346,63 @@
             closeModal() {
                 this.modal.classList.remove('open');
                 document.body.style.overflow = '';
+            }
+
+            renderHeaderProfile() {
+                const user = store.getState().user;
+                const avatar = document.getElementById('headerAvatar');
+                const username = document.getElementById('headerUsername');
+
+                if (user) {
+                    avatar.innerHTML = `<img src="${user.avatar}" alt="Avatar">`;
+                    username.textContent = 'Профиль';
+                } else {
+                    avatar.innerHTML = '👤';
+                    username.textContent = 'Войти';
+                }
+            }
+
+            renderAuthModal(isLogin = true) {
+                const user = store.getState().user;
+                const container = document.getElementById('authContent');
+
+                if (user) {
+                    // Профиль View
+                    container.innerHTML = `
+                        <div class="profile-view">
+                            <div class="profile-view__avatar">
+                                <img src="${user.avatar}" alt="Avatar">
+                            </div>
+                            <div class="profile-view__name">${user.name}</div>
+                            <div class="profile-view__email">${user.email}</div>
+                            <button class="btn btn-danger" onclick="App.logout()">Выйти из профиля</button>
+                        </div>
+                    `;
+                } else {
+                    // Auth View (Mock)
+                    if (isLogin) {
+                        container.innerHTML = `
+                            <div class="auth-form">
+                                <h2>Вход в RipeNews</h2>
+                                <input type="email" id="authEmail" class="auth-input" placeholder="Email (например, test@mail.ru)">
+                                <input type="password" id="authPass" class="auth-input" placeholder="Пароль">
+                                <button class="btn auth-btn" onclick="App.login()">Войти</button>
+                                <div class="auth-switch" onclick="ui.renderAuthModal(false)">Нет аккаунта? <span>Зарегистрироваться</span></div>
+                            </div>
+                        `;
+                    } else {
+                        container.innerHTML = `
+                            <div class="auth-form">
+                                <h2>Регистрация</h2>
+                                <input type="text" id="authName" class="auth-input" placeholder="Имя профиля">
+                                <input type="email" id="authEmail" class="auth-input" placeholder="Ваш Email">
+                                <input type="password" id="authPass" class="auth-input" placeholder="Придумайте пароль">
+                                <button class="btn auth-btn" onclick="App.register()">Создать аккаунт</button>
+                                <div class="auth-switch" onclick="ui.renderAuthModal(true)">Уже есть аккаунт? <span>Войти</span></div>
+                            </div>
+                        `;
+                    }
+                }
             }
 
             setupRipple() {
@@ -1107,9 +1483,33 @@
                     }
                 });
 
+                // Модальное окно Авторизации/Профиля
+                document.getElementById('profileBtn').addEventListener('click', () => {
+                    ui.renderAuthModal();
+                    document.getElementById('authModal').classList.add('open');
+                    document.body.style.overflow = 'hidden';
+                });
+
+                document.getElementById('closeAuthModal').addEventListener('click', () => {
+                    document.getElementById('authModal').classList.remove('open');
+                    document.body.style.overflow = '';
+                });
+
+                document.getElementById('authModal').addEventListener('click', (e) => {
+                    if (e.target.id === 'authModal') {
+                        document.getElementById('authModal').classList.remove('open');
+                        document.body.style.overflow = '';
+                    }
+                });
+
+                // Подписка на обновление профиля в UI
+                store.subscribe(() => {
+                    ui.renderHeaderProfile();
+                });
+
                 // Infinite Scroll Observer
                 const observer = new IntersectionObserver((entries) => {
-                    if (entries[0].isIntersecting && !store.getState().isLoading && store.getState().currentCategory !== 'bookmarks') {
+                    if (entries[0].isIntersecting && !store.getState().isLoading && store.getState().currentCategory !== 'bookmarks' && !['weather', 'currency'].includes(store.getState().currentCategory)) {
                         store.setState({ page: store.getState().page + 1 });
                         this.loadNews(false);
                     }
@@ -1134,6 +1534,15 @@
 
                 if (isReset) ui.showSkeletons(true);
 
+                // Отрисовка специальных вкладок (Weather/Currency)
+                if (['weather', 'currency'].includes(state.currentCategory)) {
+                    ui.renderSpecialCategory(state.currentCategory);
+                    store.setState({ isLoading: false });
+                    loader.classList.remove('visible');
+                    ui.removeSkeletons();
+                    return;
+                }
+
                 try {
                     // Вызываем обновленный сервис
                     const response = await api.fetchNews(state.currentCategory, state.page, state.searchQuery);
@@ -1153,6 +1562,107 @@
                     loader.classList.remove('visible');
                     ui.removeSkeletons();
                 }
+            }
+
+            async initWidgets() {
+                // Погода (Open-Meteo, Алматы)
+                try {
+                    const weatherRes = await fetch('https://api.open-meteo.com/v1/forecast?latitude=43.2567&longitude=76.9286&current=temperature_2m,weather_code');
+                    const weatherData = await weatherRes.json();
+                    if (weatherData.current) {
+                        const temp = Math.round(weatherData.current.temperature_2m);
+                        let icon = '☀️'; // дефолт
+                        const code = weatherData.current.weather_code;
+                        if (code > 45) icon = '🌧️';
+                        if (code > 70) icon = '❄️';
+                        document.getElementById('weatherText').textContent = `${icon} ${temp > 0 ? '+' + temp : temp}°C`;
+                    }
+                } catch (e) {
+                    document.getElementById('weatherText').textContent = '☁️ --°C';
+                }
+
+                // Курс валют (Mock fallback, с попыткой через API)
+                try {
+                    const currencyRes = await fetch('https://api.exchangerate-api.com/v4/latest/USD');
+                    const currencyData = await currencyRes.json();
+                    if (currencyData.rates) {
+                        window.currencyRates = currencyData.rates;
+                        window.currencyRates['USD'] = 1; // Explicitly set base
+                        if (currencyData.rates.KZT) {
+                            document.getElementById('currencyText').textContent = `USD: ${(currencyData.rates.KZT).toFixed(2)} ₸`;
+                        } else if (currencyData.rates.RUB) {
+                            document.getElementById('currencyText').textContent = `USD: ${(currencyData.rates.RUB).toFixed(2)} ₽`;
+                        }
+                    }
+                } catch (e) {
+                    document.getElementById('currencyText').textContent = `USD: 450.50 ₸`; // Fallback mock KZT
+                }
+            }
+
+            static login() {
+                const email = document.getElementById('authEmail').value;
+                const pass = document.getElementById('authPass').value;
+                if (!email || !pass) return alert('Введите email и пароль');
+
+                let users = JSON.parse(localStorage.getItem('ripe_users_db') || '[]');
+                let existingUser = users.find(u => u.email === email && u.password === pass);
+                if (!existingUser) return alert('Неверный email или пароль! Возможно, вы еще не зарегистрированы.');
+
+                localStorage.setItem('ripe_user', JSON.stringify(existingUser));
+                store.setState({ user: existingUser });
+
+                document.getElementById('authModal').classList.remove('open');
+                document.body.style.overflow = '';
+            }
+
+            static register() {
+                const name = document.getElementById('authName').value;
+                const email = document.getElementById('authEmail').value;
+                const pass = document.getElementById('authPass').value;
+                if (!name || !email || !pass) return alert('Заполните все поля');
+
+                let users = JSON.parse(localStorage.getItem('ripe_users_db') || '[]');
+                if (users.find(u => u.email === email)) return alert('Пользователь с такой почтой уже существует!');
+
+                const newUser = {
+                    name: name,
+                    email: email,
+                    password: pass,
+                    avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${email}`
+                };
+
+                users.push(newUser);
+                localStorage.setItem('ripe_users_db', JSON.stringify(users));
+
+                localStorage.setItem('ripe_user', JSON.stringify(newUser));
+                store.setState({ user: newUser });
+
+                document.getElementById('authModal').classList.remove('open');
+                document.body.style.overflow = '';
+            }
+
+            static logout() {
+                localStorage.removeItem('ripe_user');
+                store.setState({ user: null });
+                ui.renderAuthModal();
+                ui.renderHeaderProfile();
+            }
+
+            static convertCurrency() {
+                const amount = parseFloat(document.getElementById('convAmount').value);
+                const from = document.getElementById('convFrom').value;
+                const to = document.getElementById('convTo').value;
+                const resEl = document.getElementById('convResult');
+
+                if (!window.currencyRates || !window.currencyRates[from] || !window.currencyRates[to]) {
+                    resEl.textContent = 'Ошибка получения актуального курса.';
+                    return;
+                }
+
+                // В API base это USD
+                const baseUsd = amount / window.currencyRates[from];
+                const finalAmt = baseUsd * window.currencyRates[to];
+                resEl.textContent = `${amount} ${from} = ${finalAmt.toFixed(2)} ${to}`;
             }
 
             toggleBookmark(btn, jsonItem) {
@@ -1187,10 +1697,16 @@
         // --- INIT ---
         const app = new App();
 
-        // Патч для мгновенного визуального отклика закладки (так как мы используем innerHTML рендер)
+        // Патч для мгновенного визуального отклика
         window.app = app;
         window.ui = ui;
 
+        // Экспортируем статические методы для Onclick
+        window.App = App;
+
+        // Инициализация UI до загрузки
+        ui.renderHeaderProfile();
+        app.initWidgets();
     </script>
 </body>
 
